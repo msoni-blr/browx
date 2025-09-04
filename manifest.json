@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "QuickTodo - Text Selection Todo Saver",
+  "version": "1.1",
+  "description": "Instantly save selected text from any webpage as todo items. Perfect for research, note-taking, and productivity. Simple, fast, and private.",
+  "author": "Your Name Here",
+  "homepage_url": "https://github.com/yourusername/quicktodo",
+  
+  "permissions": [
+    "storage",
+    "activeTab",
+    "alarms"
+  ],
+  
+  "host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "QuickTodo - View your todos",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"]
+    }
+  ],
+  
+  "background": {
+    "service_worker": "background.js"
+  },
+  
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
